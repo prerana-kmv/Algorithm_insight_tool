@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>LinkedIn Post Analytics</h1>
+            <p>Insights and recommendations based on your posting history</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Posts Analyzed</h3>
+                <div class="value" id="totalPosts">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Average Engagement</h3>
+                <div class="value" id="avgEngagement">-</div>
+            </div>
+            <div class="stat-card">
+                <h3>Best Performing Day</h3>
+                <div class="value" id="bestDay">-</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <h2>Engagement Over Time</h2>
+            <canvas id="engagementChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h2>Best Posting Times</h2>
+            <div id="timeHeatmap"></div>
+        </div>
+
+        <div class="insights-section" id="aiInsights">
+            {% if ai_insights and ai_insights.success %}
+                <div class="insight-card">
+                    <h3>AI-Generated Insights</h3>
+                    {% for section, items in ai_insights.sections.items() if section != 'metadata' %}
+                        <div class="insight-section">
+                            <h4>{{ section.replace('_', ' ').title() }}</h4>
+                            <ul>
+                                {% for item in items %}
+                                    <li>{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% elif ai_insights and ai_insights.error %}
+                <div class="insight-card error">
+                    <h3>AI Analysis Error</h3>
+                    <p>{{ ai_insights.error }}</p>
+                </div>
+            {% else %}
+                <!-- AI insights will be dynamically inserted here by JS if needed -->
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

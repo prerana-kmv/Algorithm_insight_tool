@@ -1,0 +1,5 @@
+share_urn,created_time,actor,content,text,url,media_category,visibility,reshared_share
+urn:li:share:1234567890,2025-08-01T10:32:00.000Z,urn:li:person:ABCDEFG,Excited to announce my new project on AI!,,https://www.linkedin.com/feed/update/urn:li:share:1234567890,text,PUBLIC,
+urn:li:share:1234567891,2025-08-05T14:12:00.000Z,urn:li:person:ABCDEFG,Check out my latest blog on DSA prep!,,https://www.linkedin.com/feed/update/urn:li:share:1234567891,article,CONNECTIONS,
+urn:li:share:1234567892,2025-08-10T18:50:00.000Z,urn:li:person:ABCDEFG,We had an amazing time at our college fest 🎉,,https://www.linkedin.com/feed/update/urn:li:share:1234567892,image,PUBLIC,
+urn:li:share:1234567893,2025-08-20T09:20:00.000Z,urn:li:person:ABCDEFG,Here’s a quick tutorial video on Firebase setup,,https://www.linkedin.com/feed/update/urn:li:share:1234567893,video,PUBLIC,

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Analytics Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #fff 100%);
+            min-height: 100vh;
+            color: #1a1a1a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #0077b5;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0077b5;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-header {
+            margin-bottom: 20px;
+        }
+
+        .chart-header h2 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            height: 400px;
+        }
+
+        .insights-container {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .insights-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .insights-header h2 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .insight-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .insight-card h3 {
+            color: #0077b5;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .insight-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: #0077b5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background: #005fa3;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .chart-wrapper {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>LinkedIn Analytics Results</h1>
+            <p>Analysis of your LinkedIn engagement and performance</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalPosts">0</div>
+                <div class="stat-label">Total Posts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgEngagement">0</div>
+                <div class="stat-label">Average Engagement</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="bestTime">-</div>
+                <div class="stat-label">Best Posting Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="topReach">0</div>
+                <div class="stat-label">Top Post Reach</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h2>Engagement Over Time</h2>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="engagementChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-header">
+                <h2>Best Posting Times Heatmap</h2>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="timeHeatmap"></canvas>
+            </div>
+        </div>
+
+        <div class="insights-container">
+            <div class="insights-header">
+                <h2>AI-Generated Insights</h2>
+            </div>
+            <div id="aiInsights">
+                <!-- AI insights will be dynamically inserted here -->
+            </div>
+        </div>
+
+        <a href="landing.html" class="back-button">
+            ← Back to Upload
+        </a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                // Get the analytics data from session storage
+                const analyticsData = JSON.parse(sessionStorage.getItem('analyticsData') || '{}');
+                const stats = analyticsData.stats || {};
+                const insights = analyticsData.insights || {};
+                
+                if (!stats || Object.keys(stats).length === 0) {
+                    console.error('No analytics data found');
+                    return;
+                }
+                
+                // Update stats
+                updateStatistics(stats);
+                
+                // Create charts
+                createEngagementChart(stats);
+                createTimeHeatmap(stats);
+                
+                // Update insights
+                updateInsights(insights);
+                
+            } catch (error) {
+                console.error('Error updating dashboard:', error);
+                showError('Failed to load analytics data. Please try again.');
+            }
+        });
+
+        function updateStatistics(stats) {
+            document.getElementById('totalPosts').textContent = stats.total_posts || 0;
+            document.getElementById('avgEngagement').textContent = 
+                Math.round(stats.avg_engagement_per_post || 0);
+            
+            if (stats.time_analysis && stats.time_analysis.peak_engagement_hour !== undefined) {
+                document.getElementById('bestTime').textContent = 
+                    `${stats.time_analysis.peak_engagement_hour}:00`;
+            }
+            
+            if (stats.best_performing_posts && stats.best_performing_posts.length > 0) {
+                const topPost = stats.best_performing_posts[0];
+                document.getElementById('topReach').textContent = 
+                    topPost.total_engagement.toLocaleString();
+            }
+        }
+
+        function createEngagementChart(stats) {
+            const engagementCtx = document.getElementById('engagementChart').getContext('2d');
+            
+            if (!stats.engagement_by_day) {
+                console.error('No engagement data available');
+                return;
+            }
+
+            new Chart(engagementCtx, {
+                type: 'line',
+                data: {
+                    labels: stats.engagement_by_day.map(day => day.DayOfWeek),
+                    datasets: [
+                        {
+                            label: 'Likes',
+                            data: stats.engagement_by_day.map(day => day.Likes),
+                            borderColor: '#0077b5',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Comments',
+                            data: stats.engagement_by_day.map(day => day.Comments),
+                            borderColor: '#00a0dc',
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Shares',
+                            data: stats.engagement_by_day.map(day => day.Shares),
+                            borderColor: '#313335',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Engagement Metrics by Day'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Interactions'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Day of Week'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createTimeHeatmap(stats) {
+            const heatmapCtx = document.getElementById('timeHeatmap').getContext('2d');
+            
+            if (!stats.time_analysis || !stats.time_analysis.time_distribution) {
+                console.error('No time distribution data available');
+                return;
+            }
+
+            const timeDistribution = stats.time_analysis.time_distribution;
+            const timeLabels = Object.keys(timeDistribution);
+            const engagementData = timeLabels.map(time => ({
+                time,
+                count: timeDistribution[time].count,
+                avgEngagement: timeDistribution[time].mean
+            }));
+            
+            new Chart(heatmapCtx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: 'Post Timing & Engagement',
+                        data: engagementData.map(d => ({
+                            x: timeLabels.indexOf(d.time),
+                            y: d.avgEngagement,
+                            r: d.count * 5
+                        })),
+                        backgroundColor: 'rgba(0, 119, 181, 0.6)',
+                        borderColor: '#0077b5',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Engagement by Time of Day'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const d = engagementData[context.dataIndex];
+                                    return [
+                                        `Time: ${d.time}`,
+                                        `Posts: ${d.count}`,
+                                        `Avg Engagement: ${d.avgEngagement.toFixed(2)}`
+                                    ];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            type: 'linear',
+                            position: 'bottom',
+                            ticks: {
+                                callback: function(value) {
+                                    return timeLabels[value] || '';
+                                }
+                            },
+                            title: {
+                                display: true,
+                                text: 'Time of Day'
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Average Engagement'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateInsights(insights) {
+            const aiInsights = document.getElementById('aiInsights');
+            aiInsights.innerHTML = '';
+            
+            if (!insights) {
+                showError('No AI insights available');
+                return;
+            }
+
+            const insightSections = [
+                { title: 'Best Posting Times', data: insights.posting_times },
+                { title: 'Content Strategy', data: insights.content_strategy },
+                { title: 'Engagement Patterns', data: insights.engagement_patterns },
+                { title: 'Recommendations', data: insights.recommendations },
+                { title: 'Areas for Improvement', data: insights.improvements }
+            ];
+            
+            insightSections.forEach(section => {
+                if (section.data && section.data.length > 0) {
+                    const insightCard = document.createElement('div');
+                    insightCard.className = 'insight-card';
+                    insightCard.innerHTML = `
+                        <h3>${section.title}</h3>
+                        <ul>
+                            ${section.data.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    `;
+                    aiInsights.appendChild(insightCard);
+                }
+            });
+        }
+
+        function showError(message) {
+            const container = document.createElement('div');
+            container.className = 'insight-card';
+            container.innerHTML = `
+                <h3>Error</h3>
+                <p>${message}</p>
+            `;
+            document.getElementById('aiInsights').appendChild(container);
+        }
+    </script>
+</body>
+</html>
